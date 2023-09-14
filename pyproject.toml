@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quro"
+version = "0.1.0"
+description = "Reads a single QR code on a receipt photo through fading, streaks, tears and blur"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.25",
+    "opencv-python-headless~=4.8",
+    "pillow>=10.0",
+    "pillow-heif>=0.13",
+    "segno>=1.5.2",
+    "zxing-cpp>=2.1",
+]
+
+[project.scripts]
+quro = "quro.receipt_qr:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
