@@ -2,6 +2,36 @@
 
 A Python library that reads a single QR code on a receipt or a dark label through fading, streaks, cropped edges or blur. It accepts HEIC, JPEG and PNG photos, or a grayscale image already in memory. Nothing is sent anywhere, and links found in a code are never opened.
 
+## Watching it read
+
+Each animation follows one photo from `tests/images` through the stages the scanner records on its way to a verified read: the photo, the levelled light, the outline it picked, the grid bent to the paper, the rebuilt markers and recovered modules, and the clean copy that was read back.
+
+**A torn bottom edge, a crease, dead print lines and glare.** The grid continues from the intact paper along the paper feed, and the cells past the tear are marked as missing and rebuilt from parity.
+
+![Photo 097 read step by step](docs/torn-and-creased.gif)
+
+**White streaks run through the corner markers.** The row spacing locates the code across the gaps, each cell turns out to span five printer dots, and the 19 columns without ink are rebuilt from parity.
+
+![Photo 083 read step by step](docs/streaks-over-markers.gif)
+
+**A worn print head.** Some dot columns print weakly, others not at all. The alignment marks show which cells share a printer column, and the parts of each column that still print strongly carry more weight.
+
+![Photo 033 read step by step](docs/worn-printer.gif)
+
+**A fold under a lamp.** Glare washes out one corner marker. Pale areas are checked against neighbouring cells and the QR parity.
+
+![Photo 018 read step by step](docs/fold-and-glare.gif)
+
+**An out-of-focus close-up of curled paper.** Small patches show how the grid spacing changes across the photo, and the known QR patterns anchor the curved grid.
+
+![Photo 072 read step by step](docs/blurred-closeup.gif)
+
+To draw them again after changing the scanner:
+
+```sh
+.venv/bin/python docs/make_gifs.py
+```
+
 ## Installing
 
 Python 3.11. zxing-cpp has no wheels for Python 3.12 yet, so on 3.12 pip builds it from source, which needs CMake and a C++ compiler.
