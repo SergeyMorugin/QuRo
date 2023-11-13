@@ -151,3 +151,7 @@ A single test:
 ```
 
 The tests build their photos from generated codes, so no receipt is needed to run them.
+
+## License
+
+MIT, see [LICENSE](LICENSE). You may use, change and redistribute the code, including in commercial projects, as long as the copyright notice stays with it. The software comes as is, without any warranty, and the authors are not liable for any damage or claims arising from its use.
