@@ -2,6 +2,8 @@
 
 A Python library that reads a single QR code on a receipt or a dark label through fading, streaks, cropped edges or blur. It accepts HEIC, JPEG and PNG photos, or a grayscale image already in memory. Nothing is sent anywhere, and links found in a code are never opened.
 
+To try it without installing anything, upload a receipt photo at [quro.gram-ai.org](https://quro.gram-ai.org/).
+
 ## Watching it read
 
 Each animation follows one photo from `tests/images` through the stages the scanner records on its way to a verified read: the photo, the levelled light, the outline it picked, the grid bent to the paper, the rebuilt markers and recovered modules, and the clean copy that was read back.
