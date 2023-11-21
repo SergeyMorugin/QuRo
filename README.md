@@ -39,13 +39,22 @@ To draw them again after changing the scanner:
 Python 3.11. zxing-cpp has no wheels for Python 3.12 yet, so on 3.12 pip builds it from source, which needs CMake and a C++ compiler.
 
 ```sh
-pip install /path/to/Quro_lib
+pip install git+https://github.com/SergeyMorugin/QuRo.git
 ```
 
-or, from another project's virtual environment while working on the library:
+In `requirements.txt`:
+
+```
+quro @ git+https://github.com/SergeyMorugin/QuRo.git
+```
+
+To work on the library itself, clone it and install it in editable mode:
 
 ```sh
-pip install -e /path/to/Quro_lib
+git clone https://github.com/SergeyMorugin/QuRo.git
+cd QuRo
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -e .
 ```
 
 ## Usage
