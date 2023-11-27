@@ -117,6 +117,14 @@ The `recovered/` folder (or the one given with `--out`) gets a `.txt` file with 
 
 ## How recovery works
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/recovery-dark.png">
+  <img alt="The scanner tries a direct read, prepares the photo, then runs recovery passes 3 to 21 in order until one of them verifies. Each pass is shown with a sketch of the damage it handles and what it does about it" src="docs/recovery.png">
+</picture>
+
+<details>
+<summary>Each step in detail</summary>
+
 1. ZXing tries the original photo first. A successful read skips the recovery steps. On dark photos the scanner next tries light print on a dark background. On bright photos it saves this attempt until the other grayscale passes have failed.
 
    For light print, the scanner looks for the corner squares on the photo with its contrast reversed and samples each grid they suggest. The known QR patterns set the brightness thresholds. On grids of 45 × 45 and larger, the scanner can fit a quadratic surface to the marker shifts to follow a bent label. It also tries a flat grid. At least two different sampling windows on one alignment must decode to the same bytes.
@@ -140,6 +148,10 @@ The `recovered/` folder (or the one given with `--out`) gets a `.txt` file with 
 19. When white stripes hide the finder squares, `dot_grid.py` uses the row spacing from the outline search. It follows the surviving print lines across bands of rows, measures the spacing of printer dots and tries groupings of two to eight dots per QR cell. Only whole missing columns are erased. Each block must have a unique solution with at least 12 independent check bits left. Two different sampling windows must agree on the dot spacing and the entire recovered matrix. This pass works with binary payloads as well as links.
 20. For dense codes on worn thermal print, `worn_print.py` relies on ink only going missing. A dead print-head dot is dead all the way down, so every row of one module column has the same ink profile across it. A window placed exactly on a column is therefore rank one, and a window across two columns is not. Tiles of rows find the shift that leaves the least energy outside rank one, the same is done along rows, and a local-linear blend gives a smooth grid that bends at folds. The first search spans a whole module and is unwrapped from the most certain tile outward, so the grid keeps its module count. Cells are read at photo resolution where their ink is darkest across the streaks, against thresholds close to the paper. Dark readings are trusted. Light readings in weak print lines and faint areas are erased first, and so is every reading where the grid is uncertain. Blocks solved first show how often each kind of reading is wrong nearby, and the open blocks erase the likeliest errors next. This pass needs version 7 (45 × 45) or larger. Two thresholds or grids must reconstruct the same complete matrix.
 21. For a crease combined with dead print lines and glare, `mixed_recovery.py` retries the two best-supported marker grids. When the marker search yields no grid, a close-up outline and a single surviving finder can give the initial position. Internal marks still have to support that fit. It follows row boundaries along the paper feed and refines the column positions where edges of both polarities recur. Each column gets its own ink threshold. Faint patches lower confidence even in dark flecks. If transitions stop at a torn edge, the scanner marks the missing cells and estimates paper brightness locally. At a right-hand tear it can also extend the bend from the intact columns. Two distinct sampling windows on the same grid must recover identical matrices. The scanner rechecks all parity blocks and reads the result with ZXing.
+
+</details>
+
+The picture is drawn by `docs/make_diagram.py`, and the before-and-after sketches in it by `docs/sketches.py`.
 
 Steps 14 and 15 can combine partial reads on the same alignment. Each Reed–Solomon block must be solvable unambiguously and match across at least two distinct window sizes. Different QR sizes, error levels and masks are kept separate. A disagreement between verified copies of a block stops the scan. The scanner checks the assembled matrix against all parity blocks again and requires ZXing to decode it.
 
